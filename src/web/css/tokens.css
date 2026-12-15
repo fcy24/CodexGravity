@@ -1,0 +1,141 @@
+/* CodexGravity V0.2 Design System Tokens */
+:root {
+  color-scheme: dark;
+  --font-sans: system-ui, -apple-system, "SF Pro Text", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+  --font-scale: 1;
+
+  /* Dark Palette (Default) */
+  --bg-canvas: #0E1116;
+  --bg-surface: #151A22;
+  --bg-surface-2: #1C232E;
+  --bg-surface-3: #252E3D;
+  --bg-elevated: #1A202B;
+  --bg-user-bubble: #1B3352;
+  --bg-code: #0B0E13;
+  --bg-backdrop: rgba(4, 7, 12, 0.62);
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+
+  --text-primary: #ECEFF4;
+  --text-secondary: #A1ACB9;
+  --text-tertiary: #6F7B8B;
+  --text-on-accent: #FFFFFF;
+
+  --accent: #4E8EF7;
+  --accent-hover: #639CF9;
+  --accent-soft: rgba(78, 142, 247, 0.14);
+
+  --status-ok: #34C77B;
+  --status-ok-soft: rgba(52, 199, 123, 0.14);
+  --status-warn: #E5A033;
+  --status-warn-soft: rgba(229, 160, 51, 0.14);
+  --status-danger: #E85D5D;
+  --status-danger-soft: rgba(232, 93, 93, 0.15);
+
+  /* Code Syntax Highlighting (Dark) */
+  --syn-kw: #C792EA;
+  --syn-str: #A5D6A7;
+  --syn-num: #F78C6C;
+  --syn-com: #6E7B8B;
+  --syn-fn: #82AAFF;
+  --syn-type: #FFCB6B;
+
+  /* Diff Colors */
+  --diff-add-bg: rgba(52, 199, 123, 0.14);
+  --diff-add-text: #7EE4AA;
+  --diff-del-bg: rgba(232, 93, 93, 0.15);
+  --diff-del-text: #F79A9A;
+  --diff-hunk-text: #82AAFF;
+
+  /* Spacing & Radius */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+
+  --r-sm: 8px;
+  --r-md: 12px;
+  --r-lg: 16px;
+  --r-xl: 20px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 14px 40px rgba(0, 0, 0, 0.56);
+
+  /* Motion */
+  --dur-fast: 140ms;
+  --dur-med: 200ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Safe Areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-canvas: #F6F7F9;
+  --bg-surface: #FFFFFF;
+  --bg-surface-2: #EEF1F6;
+  --bg-surface-3: #E3E8F0;
+  --bg-elevated: #FFFFFF;
+  --bg-user-bubble: #E5F0FF;
+  --bg-code: #F1F4F8;
+  --bg-backdrop: rgba(15, 23, 42, 0.36);
+
+  --border-subtle: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --text-primary: #131922;
+  --text-secondary: #525E6F;
+  --text-tertiary: #8490A1;
+  --text-on-accent: #FFFFFF;
+
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.11);
+
+  --status-ok: #15803D;
+  --status-ok-soft: rgba(21, 128, 61, 0.11);
+  --status-warn: #B45309;
+  --status-warn-soft: rgba(180, 83, 9, 0.11);
+  --status-danger: #DC2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.11);
+
+  --syn-kw: #7C3AED;
+  --syn-str: #15803D;
+  --syn-num: #C2410C;
+  --syn-com: #64748B;
+  --syn-fn: #1D4ED8;
+  --syn-type: #B45309;
+
+  --diff-add-bg: rgba(21, 128, 61, 0.11);
+  --diff-add-text: #166534;
+  --diff-del-bg: rgba(220, 38, 38, 0.11);
+  --diff-del-text: #991B1B;
+  --diff-hunk-text: #1D4ED8;
+
+  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.12);
+  --shadow-lg: 0 14px 36px rgba(15, 23, 42, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0ms;
+    --dur-med: 0ms;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

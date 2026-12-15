@@ -1,0 +1,45 @@
+{
+  "mode": "after",
+  "timestamp": "2026-12-15T17:10:59.685Z",
+  "viewports": {
+    "320dp": {
+      "docOverflow": 0,
+      "headerHeight": 52,
+      "chatHeadHeight": 0,
+      "totalTopChrome": 52,
+      "topbarOverflow": 0,
+      "wrappedButtons": []
+    },
+    "360dp": {
+      "docOverflow": 0,
+      "headerHeight": 52,
+      "chatHeadHeight": 0,
+      "totalTopChrome": 52,
+      "topbarOverflow": 0,
+      "wrappedButtons": []
+    },
+    "393dp": {
+      "docOverflow": 0,
+      "headerHeight": 52,
+      "chatHeadHeight": 0,
+      "totalTopChrome": 52,
+      "topbarOverflow": 0,
+      "wrappedButtons": []
+    },
+    "412dp": {
+      "docOverflow": 0,
+      "headerHeight": 52,
+      "chatHeadHeight": 0,
+      "totalTopChrome": 52,
+      "topbarOverflow": 0,
+      "wrappedButtons": []
+    }
+  },
+  "perf": {
+    "coldLoadMs": 317,
+    "stream80DeltasWallMs": 1357,
+    "streamDomMutations": 68,
+    "switchBackMs": 14,
+    "switchTotalMs": 240
+  }
+}

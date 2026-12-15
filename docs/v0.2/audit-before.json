@@ -1,0 +1,81 @@
+{
+  "mode": "before",
+  "timestamp": "2026-12-15T17:04:55.466Z",
+  "viewports": {
+    "320dp": {
+      "docOverflow": 132,
+      "headerHeight": 67,
+      "chatHeadHeight": 74,
+      "totalTopChrome": 141,
+      "topbarOverflow": 132,
+      "wrappedButtons": [
+        {
+          "text": "会话",
+          "h": 46
+        },
+        {
+          "text": "提醒",
+          "h": 46
+        }
+      ]
+    },
+    "360dp": {
+      "docOverflow": 92,
+      "headerHeight": 67,
+      "chatHeadHeight": 74,
+      "totalTopChrome": 141,
+      "topbarOverflow": 92,
+      "wrappedButtons": [
+        {
+          "text": "会话",
+          "h": 46
+        },
+        {
+          "text": "提醒",
+          "h": 46
+        }
+      ]
+    },
+    "393dp": {
+      "docOverflow": 59,
+      "headerHeight": 67,
+      "chatHeadHeight": 74,
+      "totalTopChrome": 141,
+      "topbarOverflow": 59,
+      "wrappedButtons": [
+        {
+          "text": "会话",
+          "h": 46
+        },
+        {
+          "text": "提醒",
+          "h": 46
+        }
+      ]
+    },
+    "412dp": {
+      "docOverflow": 40,
+      "headerHeight": 67,
+      "chatHeadHeight": 74,
+      "totalTopChrome": 141,
+      "topbarOverflow": 40,
+      "wrappedButtons": [
+        {
+          "text": "会话",
+          "h": 46
+        },
+        {
+          "text": "提醒",
+          "h": 46
+        }
+      ]
+    }
+  },
+  "perf": {
+    "coldLoadMs": 205,
+    "stream80DeltasWallMs": 1412,
+    "streamDomMutations": 3096,
+    "switchBackMs": 11,
+    "switchTotalMs": 214
+  }
+}

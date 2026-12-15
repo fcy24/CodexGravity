@@ -1,0 +1,9 @@
+{
+  "name": "CodexGravity",
+  "short_name": "CodexGravity",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0E1116",
+  "theme_color": "#0E1116",
+  "description": "Windows 原生 Codex Desktop 远程控制手机端"
+}

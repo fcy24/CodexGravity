@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0E1116" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/styles.css" />
+  <title>CodexGravity</title>
+</head>
+<body>
+  <!-- Pairing / Auth Gate -->
+  <div id="authGate" class="auth-gate hidden">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">CG</div>
+        <div>
+          <h1>CodexGravity</h1>
+          <p class="auth-subtitle">Windows 原生 Codex Desktop 远程控制</p>
+        </div>
+      </div>
+      <p class="auth-desc">扫描电脑端二维码，或粘贴电脑网关显示的配对令牌（Token）以建立加密连接。</p>
+      <label class="field-label" for="tokenInput">配对令牌</label>
+      <input id="tokenInput" class="field-input" type="password" autocomplete="off" placeholder="粘贴配对令牌..." />
+      <button id="connectBtn" class="btn btn-primary btn-block" type="button">连接电脑端</button>
+      <button id="authNativeUrlBtn" class="btn btn-ghost btn-block hidden" type="button">更换电脑网关地址</button>
+      <p id="authErr" class="auth-error" role="alert"></p>
+    </div>
+  </div>
+
+  <!-- Main Application Shell -->
+  <div id="mainApp" class="app-shell hidden">
+    <!-- Single Compact Top Navigation Bar (52px) -->
+    <header class="topbar" role="banner">
+      <button id="menuBtn" class="icon-btn" type="button" aria-label="打开会话列表"></button>
+
+      <button id="modelSheetTrigger" class="title-cluster" type="button" aria-label="切换模型与推理档位">
+        <span id="activeTitle" class="title-text">CodexGravity</span>
+        <span id="activeSubMeta" class="title-sub">默认模型</span>
+      </button>
+
+      <div class="topbar-actions">
+        <button id="connPill" class="conn-pill is-warn" type="button" aria-label="连接状态与诊断">
+          <span id="connDot" class="conn-dot"></span>
+          <span id="connLabel" class="conn-text">连接中</span>
+        </button>
+        <button id="quickNewBtn" class="icon-btn" type="button" aria-label="新建会话"></button>
+        <button id="settingsBtn" class="icon-btn" type="button" aria-label="打开设置"></button>
+      </div>
+    </header>
+
+    <!-- Non-blocking Connection / Diagnostic Banner (shown only on real degradation) -->
+    <div id="connBanner" class="conn-banner hidden" role="status">
+      <div class="conn-banner-body">
+        <strong id="connBannerTitle">连接中断</strong>
+        <span id="connBannerDetail">正在尝试重连...</span>
+      </div>
+      <button id="connBannerRetry" class="btn btn-sm" type="button">重试</button>
+    </div>
+
+    <!-- Pending Approvals Bar (Pinned above chat, never auto-approved) -->
+    <section id="approvalBar" class="approval-bar hidden" aria-label="待审批请求"></section>
+
+    <div class="workspace-body">
+      <!-- Sidebar Backdrop (Mobile) -->
+      <div id="sidebarBackdrop" class="backdrop hidden" aria-hidden="true"></div>
+
+      <!-- Session & Workspace Drawer -->
+      <aside id="sidebar" class="sidebar" aria-label="会话列表">
+        <div class="sidebar-top">
+          <button id="newThreadBtn" class="btn btn-primary sidebar-new-btn" type="button"></button>
+          <button id="refreshThreadsBtn" class="icon-btn" type="button" aria-label="刷新会话"></button>
+        </div>
+
+        <div class="sidebar-search-wrap">
+          <span id="searchIconSlot" class="search-icon"></span>
+          <input id="threadSearchInput" class="search-input" type="search" placeholder="搜索会话或工作区..." autocomplete="off" />
+        </div>
+
+        <div id="workspaceChips" class="workspace-chips" role="tablist" aria-label="工作区筛选"></div>
+
+        <div id="threadList" class="thread-list" role="list"></div>
+
+        <div class="sidebar-foot">
+          <button id="sidebarSettingsBtn" class="sidebar-foot-btn" type="button"></button>
+        </div>
+      </aside>
+
+      <!-- Chat Surface -->
+      <main class="chat-pane">
+        <div id="messagesWrap" class="messages-wrap">
+          <div id="loadMoreWrap" class="load-more-wrap hidden">
+            <button id="loadMoreBtn" class="pill-btn" type="button">加载更早消息</button>
+          </div>
+          <div id="messages" class="messages" role="log" aria-live="polite"></div>
+          <div id="emptyState" class="empty-state hidden">
+            <div class="empty-badge">CodexGravity</div>
+            <h2>准备好开始协作了</h2>
+            <p>发送指令后，电脑端原生 Codex Desktop 将同步执行并实时回传结果。</p>
+          </div>
+        </div>
+
+        <!-- Jump to Latest Floating Button -->
+        <button id="jumpBottomBtn" class="jump-bottom-btn hidden" type="button" aria-label="返回最新消息"></button>
+
+        <!-- Real-time Agent Status Strip (strictly from real protocol events) -->
+        <div id="agentStatusStrip" class="agent-status-strip hidden" role="status">
+          <span class="status-pulse"></span>
+          <span id="agentStatusText" class="status-text">等待模型响应...</span>
+          <span id="agentStatusElapsed" class="status-elapsed mono"></span>
+        </div>
+
+        <!-- High-Ergonomics Composer -->
+        <div class="composer-wrap">
+          <div class="composer-box">
+            <textarea id="promptInput" rows="1" placeholder="向电脑端 Codex 发送指令..." enterkeyhint="send"></textarea>
+            <div class="composer-btns">
+              <button id="interruptBtn" class="send-btn is-stop hidden" type="button" aria-label="停止当前任务"></button>
+              <button id="sendBtn" class="send-btn is-send" type="button" aria-label="发送消息" disabled></button>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Model & Effort Bottom Sheet -->
+  <div id="modelSheetBackdrop" class="sheet-backdrop hidden"></div>
+  <section id="modelSheet" class="bottom-sheet hidden" role="dialog" aria-modal="true" aria-label="模型与推理档位">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2>模型与推理档位</h2>
+      <button id="closeModelSheetBtn" class="icon-btn" type="button" aria-label="关闭"></button>
+    </div>
+    <div class="sheet-body">
+      <div class="sheet-section">
+        <div class="sheet-label">推理档位</div>
+        <div id="effortSegmented" class="segmented-row"></div>
+      </div>
+      <div class="sheet-section">
+        <div class="sheet-label">可用模型</div>
+        <div id="modelList" class="option-list"></div>
+      </div>
+      <div id="projectSection" class="sheet-section hidden">
+        <div class="sheet-label">新建会话默认工作区</div>
+        <div id="projectList" class="option-list"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings Full-Screen Modal -->
+  <section id="settingsModal" class="settings-modal hidden" role="dialog" aria-modal="true" aria-label="设置">
+    <header class="settings-header">
+      <h2>设置与连接管理</h2>
+      <button id="closeSettingsBtn" class="icon-btn" type="button" aria-label="关闭设置"></button>
+    </header>
+    <div id="settingsBody" class="settings-body"></div>
+  </section>
+
+  <!-- Generic Confirmation / Rename Dialog -->
+  <div id="dialogBackdrop" class="dialog-backdrop hidden">
+    <div class="dialog-card" role="alertdialog" aria-modal="true">
+      <h3 id="dialogTitle">确认操作</h3>
+      <p id="dialogMessage" class="dialog-msg"></p>
+      <input id="dialogInput" class="field-input hidden" type="text" />
+      <div class="dialog-actions">
+        <button id="dialogCancelBtn" class="btn btn-ghost" type="button">取消</button>
+        <button id="dialogConfirmBtn" class="btn btn-primary" type="button">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

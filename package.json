@@ -1,0 +1,19 @@
+{
+  "name": "codexgravity",
+  "version": "0.2.3",
+  "type": "module",
+  "license": "MIT",
+  "description": "Personal remote control gateway & Android client for Windows native Codex Desktop",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fcy24/CodexGravity.git"
+  },
+  "scripts": {
+    "start": "node src/index.mjs",
+    "setup:ngrok": "node src/index.mjs --setup-ngrok",
+    "test": "node --test tests/phase1.test.mjs tests/phase2.test.mjs tests/phase3.test.mjs tests/phase4.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}
